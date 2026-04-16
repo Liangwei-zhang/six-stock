@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "outDir": "../dist-server",
+    "rootDir": "..",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["../server/**/*.ts", "../src/**/*.ts"],
+  "exclude": ["../server/tests/**/*", "../tests/**/*", "../dist/**/*", "../dist-server/**/*", "../node_modules/**/*", "../server/dev-server.ts"]
+}

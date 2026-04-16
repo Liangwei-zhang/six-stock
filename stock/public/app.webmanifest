@@ -1,0 +1,22 @@
+{
+  "id": "/app",
+  "name": "Stock Alert System",
+  "short_name": "Stock",
+  "description": "Signal Atlas subscriber workspace for alerts, watchlists, and execution context.",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe4",
+  "theme_color": "#2f8c57",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

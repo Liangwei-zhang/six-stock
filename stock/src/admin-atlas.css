@@ -1,0 +1,335 @@
+.admin-console-page {
+  --admin-ink: #1d2128;
+  --admin-soft: #5f5a52;
+  --admin-muted: #8a7f74;
+  --admin-paper: rgba(255, 250, 242, 0.96);
+  --admin-paper-alt: rgba(246, 238, 227, 0.92);
+  --admin-border: rgba(46, 111, 206, 0.14);
+  --admin-border-strong: rgba(199, 116, 68, 0.18);
+  --admin-primary: #2e6fce;
+  --admin-accent: #c77444;
+  --admin-shadow: 0 24px 60px rgba(48, 40, 31, 0.12);
+  --admin-radius: 26px;
+}
+
+.admin-redesign-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(46, 111, 206, 0.08), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(199, 116, 68, 0.08), transparent 28%),
+    linear-gradient(180deg, #f4eee4 0%, #efe8dd 58%, #e6ddcf 100%);
+}
+
+.admin-redesign-sidebar {
+  background:
+    linear-gradient(180deg, rgba(14, 20, 29, 0.98), rgba(17, 24, 35, 0.96)),
+    radial-gradient(circle at top, rgba(46, 111, 206, 0.14), transparent 24%);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 18px 0 42px rgba(13, 18, 24, 0.24);
+}
+
+.admin-redesign-brand__mark,
+.admin-redesign-topbar__version {
+  background: linear-gradient(135deg, #2e6fce, #c77444);
+  color: #fff;
+}
+
+.admin-redesign-brand__title,
+.admin-redesign-group__label,
+.admin-redesign-user__name,
+.admin-redesign-topbar__title,
+.admin-frame__title,
+.admin-panel-section__title,
+.admin-metric-card__value,
+.admin-inspector-drawer__title {
+  color: var(--admin-ink);
+}
+
+.admin-redesign-brand__title,
+.admin-frame__title,
+.admin-page-shell__hero-main h1 {
+  font-family: 'Instrument Serif', 'Noto Serif SC', 'Noto Serif TC', 'Sora', 'Songti SC', serif;
+  letter-spacing: -0.05em;
+}
+
+.admin-redesign-main {
+  background: transparent;
+}
+
+.admin-redesign-topbar {
+  margin: 18px 18px 0;
+  padding: 24px 26px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(245, 237, 226, 0.92)),
+    radial-gradient(circle at top right, rgba(46, 111, 206, 0.08), transparent 28%);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-redesign-topbar__eyebrow,
+.admin-frame__eyebrow,
+.admin-panel-section__eyebrow,
+.admin-redesign-sidebar__eyebrow {
+  color: var(--admin-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admin-redesign-topbar__description,
+.admin-frame__subtitle,
+.admin-panel-section__note,
+.admin-metric-card__note,
+.admin-empty-state__title,
+.admin-loading-state__tip {
+  color: var(--admin-soft);
+}
+
+.admin-redesign-content {
+  padding: 18px;
+}
+
+.admin-page-shell__header,
+.admin-panel-section,
+.admin-filter-bar,
+.admin-metric-card,
+.admin-inspector-drawer__hero,
+.admin-inspector-drawer__body {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(245, 237, 226, 0.92)),
+    radial-gradient(circle at top right, rgba(199, 116, 68, 0.06), transparent 30%);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-page-shell__header {
+  border-radius: 30px;
+  padding: 0;
+}
+
+.admin-frame__header-shell {
+  border-radius: 30px;
+  padding: 26px;
+}
+
+.admin-frame__section-nav,
+.admin-filter-bar,
+.admin-metric-card,
+.admin-panel-section,
+.admin-inspector-drawer__hero,
+.admin-inspector-drawer__body {
+  border-radius: var(--admin-radius);
+}
+
+.admin-metric-card__label,
+.admin-filter-bar__summary,
+.admin-redesign-group__summary,
+.admin-redesign-subnav__description {
+  color: var(--admin-muted);
+}
+
+.admin-redesign-group__trigger,
+.admin-redesign-subnav__link,
+.admin-redesign-quicklink,
+.admin-redesign-sidebar__search,
+.admin-redesign-logout {
+  border-radius: 20px;
+}
+
+.admin-redesign-group__trigger {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-redesign-group.is-active .admin-redesign-group__trigger,
+.admin-redesign-subnav__link.is-active,
+.admin-redesign-quicklink:hover {
+  background: rgba(46, 111, 206, 0.16);
+  border-color: rgba(46, 111, 206, 0.2);
+}
+
+.admin-redesign-topbar__meta {
+  border-radius: 18px;
+  padding: 12px 16px;
+  background: rgba(46, 111, 206, 0.08);
+  border: 1px solid rgba(46, 111, 206, 0.12);
+  color: var(--admin-soft);
+}
+
+.admin-redesign-sidebar__search {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #f3ede3;
+}
+
+.admin-console-page .ant-table-wrapper,
+.admin-console-page .ant-card,
+.admin-console-page .ant-input,
+.admin-console-page .ant-select-selector,
+.admin-console-page .ant-btn,
+.admin-console-page .ant-drawer-content,
+.admin-console-page .ant-modal-content {
+  border-radius: 18px;
+}
+
+.admin-console-page .ant-btn-primary {
+  background: linear-gradient(135deg, #2e6fce, #245cb0) !important;
+  border-color: transparent !important;
+}
+
+.admin-console-page .ant-btn-default {
+  border-color: var(--admin-border) !important;
+}
+
+.admin-console-page .ant-table-thead > tr > th {
+  background: rgba(46, 111, 206, 0.06) !important;
+  color: var(--admin-ink) !important;
+}
+
+.admin-console-page .ant-table-tbody > tr > td {
+  background: rgba(255, 251, 245, 0.72);
+}
+
+.admin-inspector-drawer .ant-drawer-content {
+  background: transparent;
+}
+
+.admin-redesign-logout--link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.admin-access-gate {
+  display: grid;
+  gap: 20px;
+  padding: 34px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 242, 0.98), rgba(245, 237, 226, 0.94)),
+    radial-gradient(circle at top right, rgba(46, 111, 206, 0.08), transparent 30%);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-access-gate__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(46, 111, 206, 0.08);
+  border: 1px solid rgba(46, 111, 206, 0.14);
+  color: var(--admin-primary);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admin-access-gate__title {
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: 'Instrument Serif', 'Noto Serif SC', 'Sora', serif;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.admin-access-gate__description {
+  max-width: 860px;
+  margin: 0;
+  color: var(--admin-soft);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.admin-access-gate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-access-gate__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.admin-access-gate__action:hover,
+.admin-access-gate__action:focus {
+  transform: translateY(-1px);
+}
+
+.admin-access-gate__action--primary {
+  background: linear-gradient(135deg, #2e6fce, #245cb0);
+  color: #fff;
+  box-shadow: 0 16px 30px rgba(36, 92, 176, 0.22);
+}
+
+.admin-access-gate__action--secondary {
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-ink);
+}
+
+.admin-access-gate__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-access-gate__card {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-access-gate__card-label {
+  color: var(--admin-muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-access-gate__card-value {
+  color: var(--admin-ink);
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.admin-access-gate__card-note {
+  color: var(--admin-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+  .admin-redesign-topbar {
+    margin: 12px 12px 0;
+    padding: 20px;
+  }
+
+  .admin-redesign-content {
+    padding: 12px;
+  }
+
+  .admin-access-gate {
+    padding: 24px 20px;
+  }
+
+  .admin-access-gate__grid {
+    grid-template-columns: 1fr;
+  }
+}

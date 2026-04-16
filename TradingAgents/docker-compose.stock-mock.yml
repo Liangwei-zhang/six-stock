@@ -1,0 +1,29 @@
+services:
+  tradingagents-service:
+    environment:
+      TRADINGAGENTS_SERVICE_EXECUTION_MODE: mock
+      TRADINGAGENTS_SERVICE_JOB_DISPATCH_BACKEND: redis
+      TRADINGAGENTS_SERVICE_JOB_EXECUTION_BACKEND: process
+      TRADINGAGENTS_SERVICE_RESULT_WEBHOOK_URL: ${STOCK_TRADINGAGENTS_WEBHOOK_URL:-http://api:3000/internal/integrations/tradingagents/job-terminal}
+      TRADINGAGENTS_SERVICE_RESULT_WEBHOOK_AUTH_TOKEN: ${STOCK_TRADINGAGENTS_WEBHOOK_TOKEN:-}
+    networks:
+      default:
+      stock_ops:
+        aliases:
+          - tradingagents
+
+  tradingagents-worker:
+    environment:
+      TRADINGAGENTS_SERVICE_EXECUTION_MODE: mock
+      TRADINGAGENTS_SERVICE_JOB_DISPATCH_BACKEND: redis
+      TRADINGAGENTS_SERVICE_JOB_EXECUTION_BACKEND: process
+      TRADINGAGENTS_SERVICE_RESULT_WEBHOOK_URL: ${STOCK_TRADINGAGENTS_WEBHOOK_URL:-http://api:3000/internal/integrations/tradingagents/job-terminal}
+      TRADINGAGENTS_SERVICE_RESULT_WEBHOOK_AUTH_TOKEN: ${STOCK_TRADINGAGENTS_WEBHOOK_TOKEN:-}
+    networks:
+      default:
+      stock_ops:
+
+networks:
+  stock_ops:
+    external: true
+    name: ops_default

@@ -1,0 +1,42 @@
+groups:
+  - name: tradingagents-queue-health
+    rules:
+      - alert: TradingAgentsQueueOldestReadyAgeHigh
+        expr: tradingagents_alert_state{code="queue_oldest_ready_age_high",severity="warning"} == 1
+        for: 5m
+        labels:
+          severity: warning
+          service: tradingagents
+        annotations:
+          summary: TradingAgents oldest queued job age is above the warning threshold
+          description: Queue wait time has stayed above the configured alert threshold for at least 5 minutes.
+
+      - alert: TradingAgentsQueueClaimLatencyHigh
+        expr: tradingagents_alert_state{code="queue_claim_latency_high",severity="warning"} == 1
+        for: 10m
+        labels:
+          severity: warning
+          service: tradingagents
+        annotations:
+          summary: TradingAgents queue claim latency p95 is high
+          description: Workers are taking too long to claim queued jobs, which usually means capacity is insufficient or workers are unhealthy.
+
+      - alert: TradingAgentsDeadLetterDepthHigh
+        expr: tradingagents_alert_state{code="dead_letter_depth_high",severity="critical"} == 1
+        for: 2m
+        labels:
+          severity: critical
+          service: tradingagents
+        annotations:
+          summary: TradingAgents dead-letter queue contains failed jobs
+          description: At least one job has entered the dead-letter queue and requires operator intervention or retry policy review.
+
+      - alert: TradingAgentsWorkerCapacitySaturated
+        expr: tradingagents_alert_state{code="worker_capacity_saturated",severity="critical"} == 1
+        for: 5m
+        labels:
+          severity: critical
+          service: tradingagents
+        annotations:
+          summary: TradingAgents backlog is above the configured maximum worker capacity target
+          description: The autoscaling recommendation is already at max workers while queue backlog remains above target.

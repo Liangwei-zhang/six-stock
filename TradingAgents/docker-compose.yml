@@ -1,0 +1,51 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+  tradingagents-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRADINGAGENTS_SERVICE_JOB_DISPATCH_BACKEND: ${TRADINGAGENTS_SERVICE_JOB_DISPATCH_BACKEND:-redis}
+      TRADINGAGENTS_SERVICE_JOB_EXECUTION_BACKEND: ${TRADINGAGENTS_SERVICE_JOB_EXECUTION_BACKEND:-process}
+      TRADINGAGENTS_SERVICE_REDIS_URL: ${TRADINGAGENTS_SERVICE_REDIS_URL:-redis://redis:6379/0}
+      TRADINGAGENTS_SERVICE_REDIS_QUEUE_NAME: ${TRADINGAGENTS_SERVICE_REDIS_QUEUE_NAME:-tradingagents:jobs}
+    volumes:
+      - ./runtime_reports:/app/runtime_reports
+      - ./results:/app/results
+    depends_on:
+      - redis
+    ports:
+      - "${TRADINGAGENTS_SERVICE_HOST_PORT:-8020}:8020"
+    restart: unless-stopped
+
+  tradingagents-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["tradingagents-worker"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRADINGAGENTS_SERVICE_JOB_DISPATCH_BACKEND: ${TRADINGAGENTS_SERVICE_JOB_DISPATCH_BACKEND:-redis}
+      TRADINGAGENTS_SERVICE_JOB_EXECUTION_BACKEND: ${TRADINGAGENTS_SERVICE_JOB_EXECUTION_BACKEND:-process}
+      TRADINGAGENTS_SERVICE_REDIS_URL: ${TRADINGAGENTS_SERVICE_REDIS_URL:-redis://redis:6379/0}
+      TRADINGAGENTS_SERVICE_REDIS_QUEUE_NAME: ${TRADINGAGENTS_SERVICE_REDIS_QUEUE_NAME:-tradingagents:jobs}
+    volumes:
+      - ./runtime_reports:/app/runtime_reports
+      - ./results:/app/results
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+volumes:
+  redis-data:

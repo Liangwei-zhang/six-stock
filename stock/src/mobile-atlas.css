@@ -1,0 +1,195 @@
+:root {
+  --mobile-bg: #f3ede3;
+  --mobile-bg-soft: #ece3d6;
+  --mobile-panel: rgba(255, 250, 242, 0.92);
+  --mobile-panel-strong: rgba(255, 252, 247, 0.98);
+  --mobile-panel-alt: rgba(248, 242, 233, 0.94);
+  --mobile-border: rgba(46, 111, 206, 0.14);
+  --mobile-border-strong: rgba(199, 116, 68, 0.22);
+  --mobile-text: #1f2730;
+  --mobile-text-soft: #5f6571;
+  --mobile-text-mute: #8a877d;
+  --mobile-primary: #2e6fce;
+  --mobile-primary-strong: #245cb0;
+  --mobile-accent: #c77444;
+  --mobile-cta: #1f2730;
+  --mobile-cta-strong: #141a22;
+  --mobile-success: #3f9b7a;
+  --mobile-danger: #cf6666;
+  --mobile-warning: #d28a4c;
+  --mobile-gold: #d28a4c;
+  --mobile-gold-soft: rgba(210, 138, 76, 0.1);
+  --mobile-shadow: 0 28px 72px rgba(39, 49, 61, 0.14);
+  --mobile-shadow-soft: 0 18px 40px rgba(39, 49, 61, 0.1);
+}
+
+.mobile-shell {
+  padding: 18px 16px 156px;
+}
+
+.mobile-shell::before {
+  background: rgba(199, 116, 68, 0.12);
+}
+
+.mobile-shell::after {
+  background: rgba(46, 111, 206, 0.1);
+}
+
+.mobile-shell__inner {
+  max-width: 540px;
+}
+
+.mobile-premium-hero,
+.mobile-page-header,
+.mobile-card,
+.mobile-summary-card,
+.subscriber-snapshot-card,
+.mobile-section-card,
+.mobile-form-card,
+.mobile-info-banner,
+.mobile-notification-item,
+.mobile-watchlist-card,
+.mobile-portfolio-card,
+.mobile-settings-card {
+  background:
+    linear-gradient(180deg, rgba(255, 251, 245, 0.98), rgba(248, 242, 233, 0.94)),
+    radial-gradient(circle at top right, rgba(46, 111, 206, 0.08), transparent 28%);
+  border: 1px solid rgba(46, 111, 206, 0.12);
+  box-shadow: var(--mobile-shadow-soft);
+}
+
+.mobile-premium-hero {
+  border-radius: 34px;
+  padding: 22px 20px 18px;
+}
+
+.mobile-eyebrow {
+  background: rgba(46, 111, 206, 0.08);
+  border-color: rgba(46, 111, 206, 0.16);
+  color: var(--mobile-primary);
+}
+
+.mobile-page-title,
+.mobile-premium-hero .ant-typography,
+.mobile-summary-value,
+.subscriber-snapshot-card__value {
+  color: var(--mobile-text) !important;
+}
+
+.mobile-page-title {
+  font-family: 'Instrument Serif', 'Noto Serif SC', 'Noto Serif TC', 'Sora', 'Songti SC', serif;
+  font-size: 34px;
+  letter-spacing: -0.05em;
+}
+
+.mobile-page-subtitle {
+  color: var(--mobile-text-soft);
+}
+
+.mobile-ghost-action,
+.mobile-summary-card,
+.subscriber-snapshot-card,
+.mobile-inline-metric {
+  border-color: rgba(46, 111, 206, 0.12) !important;
+}
+
+.mobile-ghost-action {
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: var(--mobile-cta) !important;
+}
+
+.mobile-ghost-action:hover,
+.mobile-ghost-action:focus {
+  border-color: rgba(199, 116, 68, 0.28) !important;
+}
+
+.mobile-inline-metric {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--mobile-text-soft);
+}
+
+.mobile-inline-metric strong {
+  color: var(--mobile-cta);
+}
+
+.mobile-summary-grid,
+.subscriber-snapshot-grid {
+  gap: 12px;
+}
+
+.mobile-summary-card,
+.subscriber-snapshot-card {
+  border-radius: 24px;
+}
+
+.mobile-summary-label,
+.subscriber-snapshot-card__eyebrow {
+  color: var(--mobile-text-mute);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mobile-summary-value,
+.subscriber-snapshot-card__value {
+  font-family: 'Sora', 'Instrument Sans', 'Noto Sans SC', 'Noto Sans TC', sans-serif;
+  font-size: 28px;
+  letter-spacing: -0.05em;
+}
+
+.mobile-info-banner {
+  border-radius: 22px;
+  color: var(--mobile-text-soft);
+}
+
+.mobile-list-card,
+.mobile-form-card,
+.mobile-market-card,
+.mobile-action-card {
+  background: linear-gradient(180deg, rgba(255, 251, 245, 0.98), rgba(248, 242, 233, 0.94));
+  border: 1px solid rgba(46, 111, 206, 0.12);
+  border-radius: 24px;
+  box-shadow: var(--mobile-shadow-soft);
+}
+
+.mobile-shell .ant-btn-primary {
+  background: linear-gradient(135deg, #2e6fce, #245cb0) !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 26px rgba(36, 92, 176, 0.24);
+}
+
+.mobile-shell .ant-btn-default,
+.mobile-shell .ant-input,
+.mobile-shell .ant-input-number,
+.mobile-shell .ant-select-selector,
+.mobile-shell .ant-modal-content {
+  border-color: rgba(46, 111, 206, 0.14) !important;
+}
+
+.mobile-shell .ant-input,
+.mobile-shell .ant-input-number,
+.mobile-shell .ant-select-selector,
+.mobile-shell .ant-modal-content {
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+
+.mobile-shell .ant-list-item,
+.mobile-shell .ant-card,
+.mobile-shell .ant-form-item {
+  color: var(--mobile-text);
+}
+
+.mobile-shell .ant-tag {
+  border-radius: 999px;
+  padding-inline: 10px;
+}
+
+@media (max-width: 480px) {
+  .mobile-shell {
+    padding-inline: 12px;
+  }
+
+  .mobile-page-title {
+    font-size: 30px;
+  }
+}
