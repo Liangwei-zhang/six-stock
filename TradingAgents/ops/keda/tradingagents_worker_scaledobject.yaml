@@ -1,0 +1,23 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: tradingagents-worker
+spec:
+  scaleTargetRef:
+    name: tradingagents-worker
+  pollingInterval: 30
+  cooldownPeriod: 180
+  minReplicaCount: 1
+  maxReplicaCount: 16
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring.svc:9090
+        metricName: tradingagents_queue_ready_depth
+        threshold: "4"
+        query: |
+          max(tradingagents_queue_depth{state="ready"})
+
+# This example scales on ready queue depth only.
+# Keep the alert rules in ops/prometheus/tradingagents_alert_rules.yml active as a second line of defense for
+# oldest-ready age, claim latency, dead-letter pressure, and max-capacity saturation.

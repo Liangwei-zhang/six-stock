@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --uipro-focus-ring: 0 0 0 3px rgba(109, 164, 125, 0.18);
+  --uipro-transition-fast: 160ms ease;
+  --uipro-transition-base: 240ms ease;
+  --uipro-font-sans: 'Sora', 'Instrument Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  --uipro-font-display: 'Instrument Serif', 'Noto Serif SC', 'Sora', 'Songti SC', serif;
+  --uipro-font-mono: 'IBM Plex Mono', 'Cascadia Mono', 'SFMono-Regular', monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--uipro-font-sans);
+  transition: background var(--uipro-transition-base), color var(--uipro-transition-base);
+}
+
+body.surface-desktop {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(255, 138, 76, 0.18), transparent 28%),
+    radial-gradient(circle at 84% 10%, rgba(92, 168, 255, 0.18), transparent 24%),
+    linear-gradient(180deg, #060b12 0%, #09111b 52%, #0b1622 100%);
+}
+
+body.surface-mobile {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(199, 116, 68, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(46, 111, 206, 0.14), transparent 24%),
+    linear-gradient(180deg, #faf3ea 0%, #f3ede3 58%, #ece5d9 100%);
+}
+
+body.surface-admin {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(199, 116, 68, 0.14), transparent 24%),
+    radial-gradient(circle at 88% 10%, rgba(46, 111, 206, 0.12), transparent 22%),
+    linear-gradient(180deg, #f4eee4 0%, #efe8dd 58%, #e6ddcf 100%);
+}
+
+button,
+[role='button'],
+a,
+.ant-btn {
+  transition:
+    transform var(--uipro-transition-fast),
+    box-shadow var(--uipro-transition-fast),
+    border-color var(--uipro-transition-fast),
+    background var(--uipro-transition-fast),
+    color var(--uipro-transition-fast);
+}
+
+button,
+[role='button'],
+.ant-btn,
+input,
+textarea,
+select,
+.ant-input,
+.ant-select-selector {
+  font: inherit;
+}
+
+button,
+[role='button'],
+.ant-btn,
+a[href] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--uipro-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

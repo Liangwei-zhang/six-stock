@@ -1,0 +1,3236 @@
+/* ==========================================================================
+   Pearl White Admin Design System
+   版本：2.1 | 字體：Inter + Noto Sans TC | 架構：BEM + CSS Custom Properties
+   ========================================================================== */
+
+/* 相關樣式微調腳本保留於 scripts/frontend-fix-history/fix.cjs、fix-theme.js、fix-overview.js。 */
+
+/* --------------------------------------------------------------------------
+   1. 設計 Token（CSS 自訂屬性）
+   -------------------------------------------------------------------------- */
+:root {
+  /* 主色系 - Claude Parchment / Ivory / Terracotta */
+  --adm-bg-shell: #f5f4ed; /* Parchment */
+  --adm-bg-page: #faf9f5; /* Ivory */
+  --adm-bg-sidebar: #141413; /* Deep Dark */
+  --adm-bg-sidebar-hover: #30302e; /* Dark Surface */
+  --adm-bg-sidebar-active: #c96442; /* Terracotta Accent */
+  --adm-bg-card: #faf9f5; /* Ivory */
+  --adm-bg-card-hover: #ffffff; /* Pure White */
+  --adm-bg-topbar: #faf9f5;
+  --adm-bg-input: #ffffff;
+  --adm-bg-tag: #e8e6dc; /* Warm Sand */
+
+  /* 文字色系 */
+  --adm-text-primary: #141413;
+  --adm-text-secondary: #5e5d59; /* Olive Gray */
+  --adm-text-muted: #87867f; /* Stone Gray */
+  --adm-text-inverse: #faf9f5;
+  --adm-text-inverse-muted: #b0aea5; /* Warm Silver */
+  --adm-text-inverse-faint: #87867f;
+  --adm-text-link: #c96442; /* Terracotta */
+
+  /* 邊框色系 */
+  --adm-border: #e8e6dc; /* Border Warm */
+  --adm-border-light: #f0eee6; /* Border Cream */
+  --adm-border-sidebar: #30302e;
+  --adm-border-focus: #3898ec; /* Focus Blue */
+
+  /* 強調色系（色帶系統）- adapting to warm/terracotta */
+  --adm-accent-blue: #c96442; /* Map "blue" semantic to Terracotta */
+  --adm-accent-blue-bg: #f5e8e4; 
+  --adm-accent-green: #4d5c41; /* Muted green for success */
+  --adm-accent-green-bg: #eef0eb;
+  --adm-accent-amber: #d97757; /* Coral Accent */
+  --adm-accent-amber-bg: #faefe8;
+  --adm-accent-red: #b53333; /* Error Crimson */
+  --adm-accent-red-bg: #faeaea;
+  --adm-accent-purple: #866b5d; /* Warm brown/purple */
+  --adm-accent-purple-bg: #f4efed;
+
+  /* 陰影系統 - Claude's ring and soft shadow */
+  --adm-shadow-xs: 0 1px 3px rgba(56, 40, 27, 0.04), 0 1px 2px rgba(56, 40, 27, 0.03);
+  --adm-shadow-sm: 0 0 0 1px #e8e6dc, 0 4px 12px rgba(56, 40, 27, 0.05), 0 18px 32px rgba(56, 40, 27, 0.04);
+  --adm-shadow-md: 0 0 0 1px #e8e6dc, 0 8px 20px rgba(56, 40, 27, 0.06), 0 22px 42px rgba(56, 40, 27, 0.05);
+  --adm-shadow-lg: 0 0 0 1px #e8e6dc, 0 14px 32px rgba(56, 40, 27, 0.08), 0 30px 68px rgba(56, 40, 27, 0.08);
+  --adm-shadow-sidebar: 1px 0 0 #30302e;
+
+  /* 尺寸與間距 */
+  --adm-sidebar-width: 280px;
+  --adm-topbar-height: 76px;
+  --adm-radius-sm: 8px; /* comfortably rounded */
+  --adm-radius-md: 12px; /* generously rounded */
+  --adm-radius-lg: 16px;
+  --adm-radius-xl: 24px;
+
+  /* 動畫 */
+  --adm-transition-fast: 150ms ease;
+  --adm-transition-base: 250ms ease;
+  --adm-transition-slow: 350ms ease;
+
+  /* 字體 */
+  --adm-font-sans: 'Instrument Sans', 'Noto Sans SC', 'Noto Sans TC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --adm-font-serif: 'Instrument Serif', 'Noto Serif SC', 'Noto Serif TC', 'Space Grotesk', 'Songti SC', serif;
+  --adm-font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', 'Consolas', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. 全局基礎重置（僅在 admin 根節點內生效）
+   -------------------------------------------------------------------------- */
+body.admin-console-body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(201, 100, 66, 0.12), transparent 24%),
+    radial-gradient(circle at 88% 8%, rgba(56, 152, 236, 0.08), transparent 18%),
+    var(--adm-bg-shell);
+}
+
+.admin-app-root {
+  font-family: var(--adm-font-sans);
+  color: var(--adm-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.admin-app-root *,
+.admin-app-root *::before,
+.admin-app-root *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   3. 整體外殼佈局（Shell）
+   -------------------------------------------------------------------------- */
+.admin-redesign-shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--adm-bg-shell);
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   4. 側邊欄（Sidebar）
+   -------------------------------------------------------------------------- */
+.admin-redesign-sidebar {
+  width: var(--adm-sidebar-width);
+  background: var(--adm-bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  z-index: 200;
+  transition: transform var(--adm-transition-base);
+  box-shadow: var(--adm-shadow-sidebar);
+}
+
+.admin-redesign-sidebar__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.admin-redesign-sidebar__inner::-webkit-scrollbar {
+  width: 4px;
+}
+.admin-redesign-sidebar__inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-redesign-sidebar__inner::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* 品牌區 */
+.admin-redesign-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--adm-border-sidebar);
+}
+
+.admin-redesign-brand__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-redesign-brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--adm-radius-md);
+  background: linear-gradient(135deg, #c96442 0%, #a64c2e 100%); /* Terracotta Brand */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(201, 100, 66, 0.4);
+}
+
+.admin-redesign-brand__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.admin-redesign-brand__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--adm-text-inverse);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.2px;
+}
+
+.admin-redesign-brand__subtitle {
+  font-size: 10.5px;
+  color: var(--adm-text-inverse-faint);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.admin-redesign-sidebar__close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--adm-radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--adm-border-sidebar);
+  color: var(--adm-text-inverse-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--adm-transition-fast), color var(--adm-transition-fast);
+  flex-shrink: 0;
+}
+
+.admin-redesign-sidebar__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--adm-text-inverse);
+}
+
+/* Eyebrow 標籤 */
+.admin-redesign-sidebar__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--adm-text-inverse-faint);
+  padding: 12px 20px 4px;
+}
+
+/* 搜尋工具列 */
+.admin-redesign-sidebar__tools {
+  padding: 8px 16px 12px;
+}
+
+.admin-redesign-sidebar__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0 10px;
+  gap: 8px;
+  transition: background var(--adm-transition-fast), border-color var(--adm-transition-fast);
+}
+
+.admin-redesign-sidebar__search-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(201, 100, 66, 0.6);
+}
+
+.admin-redesign-sidebar__search-icon {
+  color: var(--adm-text-inverse-muted);
+  font-size: 13px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.admin-redesign-sidebar__search {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--adm-text-inverse);
+  font-size: 13px;
+  padding: 8px 0;
+  font-family: var(--adm-font-sans);
+  min-width: 0;
+}
+
+.admin-redesign-sidebar__search::placeholder {
+  color: var(--adm-text-inverse-faint);
+}
+
+.admin-redesign-sidebar__search-clear {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--adm-text-inverse-muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color var(--adm-transition-fast);
+}
+
+.admin-redesign-sidebar__search-clear:hover {
+  color: var(--adm-text-inverse);
+}
+
+.admin-redesign-sidebar__search-hint {
+  display: block;
+  font-size: 10px;
+  color: var(--adm-text-inverse-faint);
+  text-align: right;
+  margin-top: 5px;
+  letter-spacing: 0.3px;
+  font-family: var(--adm-font-mono);
+}
+
+/* 主導覽 */
+.admin-redesign-nav {
+  flex: 1;
+  padding: 4px 0;
+}
+
+/* 導覽群組 */
+.admin-redesign-group {
+  border-bottom: 1px solid var(--adm-border-sidebar);
+}
+
+.admin-redesign-group__trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 11px 20px 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--adm-text-inverse-muted);
+  transition: background var(--adm-transition-fast), color var(--adm-transition-fast);
+  border-left: 3px solid transparent;
+}
+
+.admin-redesign-group__trigger:hover {
+  background: var(--adm-bg-sidebar-hover);
+  color: var(--adm-text-inverse);
+}
+
+.admin-redesign-group__trigger.is-open {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--adm-text-inverse);
+}
+
+.admin-redesign-group.is-active > .admin-redesign-group__trigger {
+  border-left-color: var(--adm-accent-blue);
+  color: var(--adm-text-inverse);
+}
+
+.admin-redesign-group__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: background var(--adm-transition-fast);
+}
+
+.admin-redesign-group__trigger:hover .admin-redesign-group__icon,
+.admin-redesign-group__trigger.is-open .admin-redesign-group__icon {
+  background: rgba(201, 100, 66, 0.25);
+  color: #93c5fd;
+}
+
+.admin-redesign-group.is-active > .admin-redesign-group__trigger .admin-redesign-group__icon {
+  background: rgba(201, 100, 66, 0.35);
+  color: #bfdbfe;
+}
+
+.admin-redesign-group__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.admin-redesign-group__label {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-redesign-group__summary {
+  font-size: 10.5px;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-redesign-group__arrow {
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: transform var(--adm-transition-base);
+  opacity: 0.5;
+}
+
+.admin-redesign-group__arrow.is-open {
+  transform: rotate(90deg);
+  opacity: 0.8;
+}
+
+/* 子選單 */
+.admin-redesign-subnav {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.admin-redesign-subnav__item {
+  padding: 0;
+}
+
+.admin-redesign-subnav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 20px 8px 52px;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: background var(--adm-transition-fast), border-color var(--adm-transition-fast);
+}
+
+.admin-redesign-subnav__link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.admin-redesign-subnav__link.is-active {
+  background: rgba(201, 100, 66, 0.15); /* Terracotta tint */
+  border-left-color: var(--adm-accent-blue); /* Which is terracotta */
+}
+
+.admin-redesign-subnav__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-text-inverse-muted);
+  transition: color var(--adm-transition-fast);
+}
+
+.admin-redesign-subnav__link:hover .admin-redesign-subnav__label {
+  color: var(--adm-text-inverse);
+}
+
+.admin-redesign-subnav__link.is-active .admin-redesign-subnav__label {
+  color: #d97757; /* Coral Accent */
+}
+
+.admin-redesign-subnav__description {
+  font-size: 11px;
+  color: var(--adm-text-inverse-faint);
+}
+
+.admin-redesign-subnav__link.is-active .admin-redesign-subnav__description {
+  color: rgba(217, 119, 87, 0.7);
+}
+
+/* 空態提示 */
+.admin-redesign-nav__empty {
+  padding: 14px 20px;
+  font-size: 12px;
+  color: var(--adm-text-inverse-faint);
+  text-align: center;
+}
+
+/* 快捷入口 */
+.admin-redesign-sidebar__quicklinks {
+  padding: 8px 0 12px;
+  border-top: 1px solid var(--adm-border-sidebar);
+}
+
+.admin-redesign-quicklinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 12px 0;
+}
+
+.admin-redesign-quicklink {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: var(--adm-radius-sm);
+  text-decoration: none;
+  color: var(--adm-text-inverse-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background var(--adm-transition-fast), color var(--adm-transition-fast);
+}
+
+.admin-redesign-quicklink:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--adm-text-inverse);
+}
+
+.admin-redesign-quicklink__icon {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* 用戶資訊頁腳 */
+.admin-redesign-sidebar__footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--adm-border-sidebar);
+  background: rgba(0, 0, 0, 0.15);
+  margin-top: auto;
+}
+
+.admin-redesign-user__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--adm-text-inverse-faint);
+  margin-bottom: 4px;
+}
+
+.admin-redesign-user__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-inverse);
+  margin-bottom: 2px;
+}
+
+.admin-redesign-user__email {
+  font-size: 11px;
+  color: var(--adm-text-inverse-muted);
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-redesign-logout {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--adm-radius-sm);
+  color: var(--adm-text-inverse-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--adm-transition-fast), color var(--adm-transition-fast);
+  font-family: var(--adm-font-sans);
+}
+
+.admin-redesign-logout:hover {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #fca5a5;
+}
+
+/* 遮罩層（移動端） */
+.admin-redesign-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 190;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+
+/* --------------------------------------------------------------------------
+   5. 主內容區（Main Area）
+   -------------------------------------------------------------------------- */
+.admin-redesign-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* 頂部欄（Topbar） */
+.admin-redesign-topbar {
+  height: var(--adm-topbar-height);
+  background: var(--adm-bg-topbar);
+  border-bottom: 1px solid var(--adm-border-light);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-redesign-topbar__menu {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--adm-radius-sm);
+  background: none;
+  border: 1px solid var(--adm-border);
+  color: var(--adm-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 15px;
+  transition: background var(--adm-transition-fast), border-color var(--adm-transition-fast);
+}
+
+.admin-redesign-topbar__menu:hover {
+  background: var(--adm-bg-shell);
+  border-color: var(--adm-border);
+  color: var(--adm-text-primary);
+}
+
+.admin-redesign-topbar__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-redesign-topbar__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+  margin-bottom: 1px;
+}
+
+.admin-redesign-topbar__version {
+  display: none;
+}
+
+.admin-redesign-topbar__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adm-text-primary);
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-redesign-topbar__description {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-redesign-topbar__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.admin-redesign-topbar__meta-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-redesign-topbar__meta strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+/* 主內容卷軸區 */
+.admin-redesign-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. 頁面外殼（Page Frame）
+   -------------------------------------------------------------------------- */
+.admin-console-page.admin-page-shell {
+  min-height: calc(100dvh - var(--adm-topbar-height));
+}
+
+.admin-page-shell__header {
+  background: var(--adm-bg-topbar);
+  border-bottom: 1px solid var(--adm-border-light);
+  padding: 0;
+}
+
+.admin-frame__header-shell.admin-page-shell__hero {
+  padding: 24px 28px 20px;
+}
+
+.admin-page-shell__hero-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-page-shell__hero-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-frame__eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--adm-accent-blue);
+  margin: 0 0 6px;
+}
+
+.admin-frame__title {
+  font-size: 26px;
+  font-weight: 600;
+  font-family: var(--adm-font-serif);
+  color: var(--adm-text-primary);
+  margin: 0 0 6px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.admin-frame__subtitle {
+  font-size: 15px;
+  color: var(--adm-text-secondary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.admin-page-shell__hero-actions.admin-frame__actions--toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.admin-frame__section-nav.admin-page-shell__section-nav {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--adm-border-light);
+}
+
+.admin-frame__metrics.admin-page-shell__metrics {
+  margin-top: 20px;
+}
+
+.admin-frame__content {
+  padding: 24px 28px;
+}
+
+/* --------------------------------------------------------------------------
+   7. 指標卡片（Metric Cards）
+   -------------------------------------------------------------------------- */
+.admin-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.admin-metric-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.admin-metric-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 247, 241, 0.96));
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  padding: 18px 20px;
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--adm-transition-fast), transform var(--adm-transition-fast);
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.admin-metric-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--adm-border);
+  border-radius: 3px 0 0 3px;
+}
+
+.admin-metric-card:hover {
+  box-shadow: var(--adm-shadow-sm);
+  transform: translateY(-1px);
+}
+
+/* 指標卡片色帶 */
+.admin-metric-card.is-default::before { background: var(--adm-border); }
+.admin-metric-card.is-success::before { background: var(--adm-accent-green); }
+.admin-metric-card.is-warning::before { background: var(--adm-accent-amber); }
+.admin-metric-card.is-danger::before  { background: var(--adm-accent-red); }
+.admin-metric-card.is-info::before    { background: var(--adm-accent-blue); }
+
+.admin-metric-card.is-success { background: var(--adm-accent-green-bg); border-color: #bbf7d0; }
+.admin-metric-card.is-warning { background: var(--adm-accent-amber-bg); border-color: #fde68a; }
+.admin-metric-card.is-danger  { background: var(--adm-accent-red-bg);   border-color: #fecaca; }
+.admin-metric-card.is-info    { background: var(--adm-accent-blue-bg);  border-color: #bfdbfe; }
+
+.admin-metric-card__icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  opacity: 0.8;
+}
+
+.admin-metric-card__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-metric-card__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--adm-text-secondary);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.admin-metric-card__value {
+  font-size: 26px;
+  font-weight: 500;
+  font-family: var(--adm-font-serif);
+  color: var(--adm-text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.admin-metric-card__note {
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+  margin-top: 4px;
+}
+
+.admin-kpi-row--hero .admin-metric-card {
+  min-height: 132px;
+  justify-content: space-between;
+}
+
+.admin-kpi-row--hero .admin-metric-card__value {
+  font-size: 30px;
+}
+
+.admin-metric-card__action {
+  margin-top: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   8. 面板卡片（Panel Section / Shell Card）
+   -------------------------------------------------------------------------- */
+.admin-panel-section.admin-shell-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 245, 238, 0.97));
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* Bootstrap card 相容 */
+.admin-shell-card.card {
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-panel-section__header.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-card);
+}
+
+.admin-panel-section__head {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-panel-section__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--adm-accent-blue);
+  margin-bottom: 4px;
+}
+
+.admin-panel-section__title.card-title {
+  font-size: 18px;
+  font-family: var(--adm-font-serif);
+  font-weight: 500;
+  color: var(--adm-text-primary);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.admin-panel-section__note.card-subtitle {
+  font-size: 14px;
+  color: var(--adm-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.admin-panel-section__aside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.admin-panel-section__body.card-body {
+  padding: 24px 28px;
+  container-type: inline-size;
+  container-name: admin-panel;
+}
+
+/* --------------------------------------------------------------------------
+   9. 篩選欄（Filter Bar）
+   -------------------------------------------------------------------------- */
+.admin-filter-bar {
+  background: var(--adm-bg-shell);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  container-type: inline-size;
+}
+
+.admin-filter-bar__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.admin-filter-bar__controls > * {
+  min-width: 0;
+}
+
+.admin-filter-bar__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--adm-border-light);
+}
+
+.admin-filter-bar__summary {
+  flex: 1 1 320px;
+  min-width: 280px;
+  font-size: 12.5px;
+  color: var(--adm-text-secondary);
+  line-height: 1.65;
+}
+
+.admin-filter-bar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.admin-tradingagents-field {
+  min-width: 180px;
+  flex: 1 1 180px;
+}
+
+.admin-tradingagents-field--wide {
+  min-width: 260px;
+  flex-basis: 260px;
+}
+
+.admin-tradingagents-toggle {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--adm-text-secondary);
+  font-size: 12px;
+}
+
+.admin-tradingagents-json {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-shell);
+  color: var(--adm-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+.admin-tradingagents-link-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-tradingagents-link-actions {
+  margin-bottom: 12px;
+}
+
+.admin-tradingagents-link-note {
+  display: grid;
+  gap: 8px;
+  color: var(--adm-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.admin-tradingagents-collapsible {
+  margin-top: 16px;
+  border: 1px solid var(--adm-border-light);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-bg-shell);
+}
+
+.admin-tradingagents-collapsible__summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  color: var(--adm-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-tradingagents-collapsible__body {
+  padding: 0 16px 16px;
+}
+
+@container (max-width: 780px) {
+  .admin-filter-bar__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-filter-bar__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-filter-bar__actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. 空態 & 載入態
+   -------------------------------------------------------------------------- */
+.admin-empty-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--adm-text-muted);
+}
+
+.admin-empty-state--compact {
+  padding: 20px 16px;
+}
+
+.admin-empty-state__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--adm-text-secondary);
+  margin-bottom: 8px;
+}
+
+.admin-loading-state {
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--adm-text-muted);
+}
+
+.admin-loading-state--compact {
+  padding: 16px;
+}
+
+.admin-loading-state__tip {
+  font-size: 13px;
+  color: var(--adm-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. 二級導覽（Secondary Nav）
+   -------------------------------------------------------------------------- */
+.admin-secondary-nav__eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+  margin-bottom: 6px;
+}
+
+.admin-secondary-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-secondary-nav__list--pills {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-secondary-nav__button {
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius-sm);
+  padding: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--adm-text-secondary);
+  transition: background var(--adm-transition-fast), border-color var(--adm-transition-fast), color var(--adm-transition-fast);
+  font-family: var(--adm-font-sans);
+}
+
+.admin-secondary-nav__button:hover {
+  background: var(--adm-bg-shell);
+  color: var(--adm-text-primary);
+}
+
+.admin-secondary-nav__button.active {
+  background: var(--adm-accent-blue-bg);
+  border-color: #bfdbfe;
+  color: var(--adm-accent-blue);
+}
+
+.admin-secondary-nav__button--pill {
+  width: auto;
+  padding: 6px 14px;
+  border-radius: 20px;
+  flex-direction: row;
+  gap: 0;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-bg-card);
+  color: var(--adm-text-secondary);
+}
+
+.admin-secondary-nav__button--pill:hover {
+  background: var(--adm-bg-shell);
+  border-color: var(--adm-border);
+  color: var(--adm-text-primary);
+}
+
+.admin-secondary-nav__button--pill.active {
+  background: var(--adm-accent-blue);
+  border-color: var(--adm-accent-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.admin-secondary-nav__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-secondary-nav__description {
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   12. 列表塊（List Block / List Item）
+   -------------------------------------------------------------------------- */
+.admin-list-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  overflow: hidden;
+  background: var(--adm-bg-card);
+}
+
+.admin-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-card);
+  position: relative;
+  transition: background var(--adm-transition-fast);
+}
+
+.admin-list-item:last-child {
+  border-bottom: none;
+}
+
+.admin-list-item:hover {
+  background: var(--adm-bg-card-hover);
+}
+
+.admin-list-item--spotlight {
+  border-left: 3px solid var(--adm-accent-blue);
+  padding-left: 15px;
+  background: var(--adm-accent-blue-bg);
+}
+
+.admin-list-item--spotlight:hover {
+  background: #e8f0fe;
+}
+
+.admin-list-item--stacked {
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-list-item--stacked > * {
+  width: 100%;
+}
+
+.admin-list-item__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.admin-list-item__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-list-item__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  margin-bottom: 2px;
+}
+
+.admin-list-item__subtitle {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-list-item__meta {
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+}
+
+.admin-list-item__meta--strong {
+  font-weight: 600;
+  color: var(--adm-text-secondary);
+}
+
+.admin-list-item__note {
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+  margin-top: 4px;
+}
+
+.admin-list-item__note--offset {
+  padding-left: 0;
+}
+
+.admin-list-item__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.admin-list-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.admin-list-item__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.admin-list-item__chips--offset {
+  margin-left: 0;
+}
+
+.admin-list-item__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-list-item__section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+  padding: 10px 18px 6px;
+  background: var(--adm-bg-shell);
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-list-item__empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--adm-text-muted);
+  font-size: 12.5px;
+}
+
+/* --------------------------------------------------------------------------
+   13. 段落間距工具類（Section Stack）
+   -------------------------------------------------------------------------- */
+.admin-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-section-anchor {
+  scroll-margin-top: calc(var(--adm-topbar-height) + 16px);
+}
+
+/* --------------------------------------------------------------------------
+   14. 雙欄佈局（Grid Layout）
+   -------------------------------------------------------------------------- */
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-grid-2--balanced {
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.admin-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-layout--stacked {
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   15. KPI / 摘要區
+   -------------------------------------------------------------------------- */
+.admin-kpi-row--hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.admin-kpi-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--adm-text-secondary);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   16. 統計盒子（Stat Box / Stat Grid）
+   -------------------------------------------------------------------------- */
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.admin-stat-box {
+  background: var(--adm-bg-shell);
+  border: 1px solid var(--adm-border-light);
+  border-radius: var(--adm-radius-sm);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.admin-stat-box__label {
+  font-size: 10.5px;
+  color: var(--adm-text-muted);
+  margin-bottom: 3px;
+}
+
+.admin-stat-box__value {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--adm-text-primary);
+  font-family: var(--adm-font-mono);
+}
+
+/* --------------------------------------------------------------------------
+   17. 記錄列表（Record List）
+   -------------------------------------------------------------------------- */
+.admin-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.admin-record-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-record-list__item:last-child {
+  border-bottom: none;
+}
+
+.admin-record-list__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-record-list__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-text-primary);
+}
+
+.admin-record-list__meta {
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+}
+
+.admin-record-list__aside {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   18. 活動流列表（Activity List）
+   -------------------------------------------------------------------------- */
+.admin-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.admin-activity-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 0 -14px;
+  border-radius: var(--adm-radius-sm);
+  border-bottom: 1px solid transparent;
+  transition: background var(--adm-transition-fast);
+}
+
+.admin-activity-list__item:hover:not(.admin-activity-list__item--static) {
+  background: var(--adm-bg-shell);
+}
+
+.admin-activity-list__item:not(:last-child) {
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-activity-list__item.admin-activity-list__item--static {
+  background: none;
+}
+
+.admin-activity-list__aside {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.admin-activity-list__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--adm-bg-tag);
+  color: var(--adm-accent-blue);
+  font-size: 11px;
+}
+
+.admin-activity-list__badge--warning {
+  background: var(--adm-accent-amber-bg);
+  color: var(--adm-accent-amber);
+}
+
+.admin-activity-list__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-activity-list__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-text-primary);
+  margin-bottom: 2px;
+}
+
+.admin-activity-list__value {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-activity-list__meta {
+  font-size: 11px;
+  color: var(--adm-text-muted);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   19. 時間軸（Timeline）
+   -------------------------------------------------------------------------- */
+.admin-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 20px;
+}
+
+.admin-timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--adm-border);
+}
+
+.admin-timeline__item {
+  position: relative;
+  padding: 0 0 14px 16px;
+}
+
+.admin-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--adm-bg-card);
+  border: 2px solid var(--adm-border);
+}
+
+.admin-timeline__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  margin-bottom: 2px;
+}
+
+.admin-timeline__meta {
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   20. 進度條（Capacity / Stream List）
+   -------------------------------------------------------------------------- */
+.admin-capacity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-capacity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-capacity__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-capacity__value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  font-family: var(--adm-font-mono);
+}
+
+.admin-capacity__track {
+  height: 6px;
+  background: var(--adm-bg-shell);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--adm-border-light);
+}
+
+.admin-capacity__fill {
+  height: 100%;
+  background: var(--adm-accent-blue);
+  border-radius: 3px;
+  transition: width var(--adm-transition-slow);
+}
+
+.admin-capacity__fill--warning {
+  background: var(--adm-accent-amber);
+}
+
+.admin-capacity__meta {
+  font-size: 11px;
+  color: var(--adm-text-muted);
+}
+
+/* Stream 列表 */
+.admin-stream-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-stream-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+  transition: background var(--adm-transition-fast);
+}
+
+.admin-stream-list__item:hover {
+  background: var(--adm-bg-shell);
+}
+
+.admin-stream-list__label {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.admin-stream-list__value {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  font-family: var(--adm-font-mono);
+}
+
+.admin-stream-list__track {
+  height: 5px;
+  background: var(--adm-bg-shell);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.admin-stream-list__fill {
+  height: 100%;
+  background: var(--adm-accent-blue);
+  border-radius: 3px;
+}
+
+.admin-stream-list__fill--accent {
+  background: var(--adm-accent-green);
+}
+
+.admin-stream-list__meta {
+  font-size: 10.5px;
+  color: var(--adm-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   21. 決策格（Decision Grid）
+   -------------------------------------------------------------------------- */
+.admin-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   22. 工作台佈局（Member / Workbench）
+   -------------------------------------------------------------------------- */
+.admin-workbench {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.admin-member-rail {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  overflow: hidden;
+}
+
+.admin-member-rail__header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-shell);
+}
+
+.admin-member-rail__summary {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-member-rail__summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.admin-member-rail__summary-label {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-member-rail__panel {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-member-rail__panel:last-child {
+  border-bottom: none;
+}
+
+.admin-member-rail__controls {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-member-rail__control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.admin-member-rail__control-label {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  flex: 1;
+}
+
+/* 會員資訊 */
+.admin-member-focus__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-member-focus__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--adm-bg-tag);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--adm-accent-blue);
+  flex-shrink: 0;
+}
+
+.admin-member-focus__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-member-focus__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+  margin-bottom: 2px;
+}
+
+.admin-member-focus__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adm-text-primary);
+  margin-bottom: 1px;
+}
+
+.admin-member-focus__meta {
+  font-size: 11.5px;
+  color: var(--adm-text-secondary);
+}
+
+/* 會員卡片 */
+.admin-member-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-member-card__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--adm-bg-tag);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--adm-accent-blue);
+  flex-shrink: 0;
+}
+
+.admin-member-card__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-member-card__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-member-card__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+.admin-member-card__subtitle {
+  font-size: 11.5px;
+  color: var(--adm-text-secondary);
+}
+
+/* 會員導覽 */
+.admin-member-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--adm-border);
+  background: var(--adm-bg-card);
+}
+
+.admin-member-nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--adm-bg-tag);
+  color: var(--adm-accent-blue);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+}
+
+.admin-member-nav__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-member-nav__note {
+  font-size: 10.5px;
+  color: var(--adm-text-muted);
+}
+
+/* 會員資訊列表 */
+.admin-member-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.admin-member-info-list__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--adm-border-light);
+  gap: 12px;
+}
+
+.admin-member-info-list__row:last-child {
+  border-bottom: none;
+}
+
+.admin-member-info-list__label {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  flex-shrink: 0;
+}
+
+.admin-member-info-list__value {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--adm-text-primary);
+  text-align: right;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-member-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: var(--adm-radius-md);
+  border: 1px solid var(--adm-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 235, 0.96));
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-member-topic__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-member-topic__title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.admin-member-topic__note {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--adm-text-secondary);
+}
+
+.admin-member-topic__footnote {
+  padding: 12px 14px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-shell);
+  color: var(--adm-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-member-launchpad {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-member-launchpad__table {
+  min-width: 0;
+}
+
+.admin-member-launchpad__focus {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.admin-member-launchpad__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  border-radius: var(--adm-radius-lg);
+  border: 1px solid var(--adm-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 235, 0.96));
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.admin-member-launchpad__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-member-launchpad__fact {
+  padding: 12px 14px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-shell);
+}
+
+.admin-member-launchpad__fact-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-member-launchpad__fact-value {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--adm-text-primary);
+}
+
+.admin-member-launchpad__stats {
+  gap: 10px;
+}
+
+.admin-member-launchpad__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-member-launchpad__note {
+  padding: 12px 14px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px dashed var(--adm-border);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--adm-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@container (max-width: 520px) {
+  .admin-member-launchpad__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-member-launchpad__actions {
+    flex-direction: column;
+  }
+}
+
+.admin-inspector-drawer .ant-drawer-content {
+  background: var(--adm-bg-page);
+}
+
+.admin-inspector-drawer__hero {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+  background: linear-gradient(180deg, rgba(251, 249, 244, 0.98), rgba(246, 241, 232, 0.96));
+  backdrop-filter: blur(14px);
+}
+
+.admin-inspector-drawer__copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-inspector-drawer__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adm-accent-blue);
+}
+
+.admin-inspector-drawer__title {
+  margin-top: 6px;
+  font-size: 24px;
+  font-family: var(--adm-font-serif);
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  letter-spacing: -0.04em;
+}
+
+.admin-inspector-drawer__subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--adm-text-secondary);
+}
+
+.admin-inspector-drawer__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-inspector-drawer__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--adm-border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--adm-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--adm-transition-fast), color var(--adm-transition-fast), background var(--adm-transition-fast);
+}
+
+.admin-inspector-drawer__close:hover {
+  border-color: var(--adm-accent-blue);
+  color: var(--adm-accent-blue);
+  background: #ffffff;
+}
+
+.admin-inspector-drawer__body {
+  padding: 18px 22px 24px;
+}
+
+.admin-member-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-member-drawer__hero-surface,
+.admin-member-drawer__surface {
+  border-radius: var(--adm-radius-lg);
+  border: 1px solid var(--adm-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 235, 0.96));
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.admin-member-drawer__hero-surface {
+  padding: 18px 20px;
+  container-type: inline-size;
+}
+
+.admin-member-drawer__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, auto);
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-member-drawer__controls {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-member-drawer__control-group {
+  display: grid;
+  gap: 6px;
+}
+
+.admin-member-drawer__control-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-member-drawer__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.admin-member-drawer__summary-row {
+  padding: 12px 14px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-border-light);
+  background: var(--adm-bg-shell);
+}
+
+.admin-member-drawer__summary-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-member-drawer__summary-value {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--adm-text-primary);
+}
+
+.admin-member-drawer__stats {
+  margin-top: 16px;
+  gap: 10px;
+}
+
+.admin-member-drawer__surface {
+  padding: 20px;
+}
+
+@container (max-width: 560px) {
+  .admin-member-drawer__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-member-drawer__summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   23. 任務 / 運行態
+   -------------------------------------------------------------------------- */
+.admin-runtime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.admin-runtime-card {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-runtime-card__value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--adm-text-primary);
+  font-family: var(--adm-font-mono);
+  letter-spacing: -0.3px;
+}
+
+.admin-worker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+/* 分發列 */
+.admin-distribution-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .admin-distribution-columns {
+    grid-template-columns: 8fr 5fr;
+  }
+}
+@media (max-width: 991px) {
+  .admin-distribution-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 設備 meta */
+.admin-device-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 任務操作 */
+.admin-task-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.admin-task-note {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  padding: 8px 12px;
+  background: var(--adm-bg-shell);
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-border-light);
+}
+
+.admin-task-note--danger {
+  background: var(--adm-accent-red-bg);
+  border-color: #fecaca;
+  color: var(--adm-accent-red);
+}
+
+/* 手動撰寫 */
+.admin-manual-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-manual-compose__full {
+  width: 100%;
+}
+
+.admin-manual-compose__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   24. 概覽版面（Overview Shell）
+   -------------------------------------------------------------------------- */
+.admin-overview-shell {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-overview-stage {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  overflow: hidden;
+}
+
+.admin-overview-stage__header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-overview-stage__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--adm-accent-blue);
+  margin-bottom: 4px;
+}
+
+.admin-overview-stage__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adm-text-primary);
+  margin: 0 0 3px;
+}
+
+.admin-overview-stage__note {
+  font-size: 12.5px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-overview-stage__body {
+  padding: 18px 22px;
+}
+
+.admin-overview-stage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.admin-overview-stage__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-overview-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-overview-sidebar__section {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  overflow: hidden;
+}
+
+.admin-overview-sidebar__header {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--adm-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-overview-sidebar__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+.admin-overview-sidebar__note {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  padding: 10px 16px;
+}
+
+/* 概覽主區塊 */
+.admin-overview-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-overview-roster {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+}
+
+.admin-overview-roster__header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-overview-roster__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+.admin-overview-roster__note {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+/* 概覽脈衝 */
+.admin-overview-pulse {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+}
+
+.admin-overview-pulse__header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-overview-pulse__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+.admin-overview-pulse__note {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-overview-pulse__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.admin-overview-pulse__section {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-overview-pulse__section:last-child {
+  border-bottom: none;
+}
+
+.admin-overview-pulse__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.admin-overview-pulse__section-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+/* 概覽資訊 */
+.admin-overview-facts__item {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--adm-border-light);
+}
+
+.admin-overview-facts__item:last-child {
+  border-bottom: none;
+}
+
+.admin-overview-facts__label {
+  font-size: 11.5px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-overview-facts__value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   25. 表格工具類
+   -------------------------------------------------------------------------- */
+.admin-table-grid {
+  width: 100%;
+}
+
+.admin-table-grid--wide {
+  overflow-x: auto;
+}
+
+.admin-table-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.admin-table-cell-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+}
+
+.admin-table-cell-subtitle {
+  font-size: 11.5px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-table-cell-stack.admin-table-cell-subtitle {
+  font-size: 11.5px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-table-value {
+  font-weight: 700;
+  color: var(--adm-text-primary);
+}
+
+.admin-table-value--positive {
+  color: var(--adm-accent-green);
+}
+
+.admin-table-value--negative {
+  color: var(--adm-accent-red);
+}
+
+.admin-table-placeholder {
+  color: #9aaea2;
+}
+
+/* --------------------------------------------------------------------------
+   26. 摘要備註 / 等寬文字
+   -------------------------------------------------------------------------- */
+.admin-summary-note {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+  padding: 8px 12px;
+  background: var(--adm-bg-shell);
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid var(--adm-border-light);
+  line-height: 1.6;
+}
+
+.admin-executive-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-executive-band__item {
+  padding: 16px 18px;
+  border-radius: var(--adm-radius-md);
+  border: 1px solid var(--adm-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 235, 0.96));
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-executive-band__item.is-success {
+  border-color: #bbf7d0;
+  background: var(--adm-accent-green-bg);
+}
+
+.admin-executive-band__item.is-warning {
+  border-color: #fde68a;
+  background: var(--adm-accent-amber-bg);
+}
+
+.admin-executive-band__item.is-danger {
+  border-color: #fecaca;
+  background: var(--adm-accent-red-bg);
+}
+
+.admin-executive-band__item.is-info {
+  border-color: #bfdbfe;
+  background: var(--adm-accent-blue-bg);
+}
+
+.admin-executive-band__eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-executive-band__value {
+  margin-top: 8px;
+  font-size: 28px;
+  font-family: var(--adm-font-serif);
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  letter-spacing: -0.05em;
+}
+
+.admin-executive-band__note {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--adm-text-secondary);
+}
+
+.admin-mono-text {
+  font-family: var(--adm-font-mono);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   27. 篩選預設
+   -------------------------------------------------------------------------- */
+.admin-filter-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   28. Antd 組件適配（在 admin 區域內的微調）
+   -------------------------------------------------------------------------- */
+.admin-app-root .ant-table {
+  font-size: 13px;
+  background: transparent !important;
+}
+
+.admin-app-root .ant-table-wrapper {
+  padding: 10px;
+  border-radius: var(--adm-radius-md);
+  border: 1px solid var(--adm-border-light);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 235, 0.96));
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-app-root .ant-table-thead > tr > th {
+  background: var(--adm-bg-shell) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--adm-text-secondary) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--adm-border) !important;
+}
+
+.admin-app-root .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--adm-border-light) !important;
+  vertical-align: top;
+  padding: 12px 16px !important;
+}
+
+.admin-app-root .ant-table-tbody > tr:hover > td {
+  background: rgba(201, 100, 66, 0.06) !important;
+}
+
+.admin-app-root .ant-table-tbody > tr.admin-table-row--selected > td {
+  background: rgba(39, 104, 200, 0.10) !important;
+}
+
+.admin-app-root .ant-tag {
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.admin-app-root .ant-btn {
+  border-radius: var(--adm-radius-sm);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.admin-app-root .ant-select-selector {
+  border-radius: var(--adm-radius-sm) !important;
+}
+
+.admin-app-root .ant-input {
+  border-radius: var(--adm-radius-sm) !important;
+}
+
+/* --------------------------------------------------------------------------
+   29. 軟標籤（Mobile Soft Tag 相容）
+   -------------------------------------------------------------------------- */
+.mobile-soft-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--adm-bg-tag);
+  color: var(--adm-accent-blue);
+  border: 1px solid #bfdbfe;
+}
+
+.mobile-soft-tag--list {
+  background: var(--adm-bg-shell);
+  color: var(--adm-text-secondary);
+  border-color: var(--adm-border);
+}
+
+/* --------------------------------------------------------------------------
+   30. 響應式斷點
+   -------------------------------------------------------------------------- */
+
+/* 平板（< 1200px）：側邊欄縮窄 */
+@media (max-width: 1200px) {
+  .admin-overview-shell {
+    grid-template-columns: 1fr 260px;
+  }
+  .admin-workbench {
+    flex-direction: column;
+  }
+  .admin-member-rail {
+    width: 100%;
+  }
+
+  .admin-member-launchpad {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 平板（< 992px）：側邊欄 overlay */
+@media (max-width: 991px) {
+  .admin-redesign-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    transform: translateX(-100%);
+    z-index: 300;
+  }
+
+  .admin-redesign-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .admin-redesign-main {
+    min-height: 100dvh;
+  }
+
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-grid-2--balanced {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-overview-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-frame__content {
+    padding: 16px 18px;
+  }
+
+  .admin-frame__header-shell.admin-page-shell__hero {
+    padding: 18px 18px 14px;
+  }
+}
+
+/* Bootstrap d-lg-none 相容 */
+@media (min-width: 992px) {
+  .d-lg-none {
+    display: none !important;
+  }
+}
+
+/* 手機（< 768px）：全寬 */
+@media (max-width: 767px) {
+  .admin-redesign-topbar {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .admin-redesign-topbar__description {
+    display: none;
+  }
+
+  .admin-redesign-topbar__meta {
+    display: none;
+  }
+
+  .admin-metric-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-kpi-row--hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-frame__title {
+    font-size: 18px;
+  }
+
+  .admin-panel-section__header.card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-filter-bar__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-runtime-grid,
+  .admin-worker-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 超小螢幕（< 480px） */
+@media (max-width: 479px) {
+  .admin-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-kpi-row--hero {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-redesign-sidebar {
+    width: 100vw;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   31. 動畫
+   -------------------------------------------------------------------------- */
+@keyframes adm-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.admin-redesign-subnav {
+  animation: adm-fade-in var(--adm-transition-fast) ease;
+}
+
+.admin-panel-section.admin-shell-card {
+  animation: adm-fade-in 200ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   30. 會員工作台 (User Detail Workspace)
+   -------------------------------------------------------------------------- */
+
+.admin-member-workspace {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .admin-member-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-member-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: calc(var(--adm-topbar-height) + 24px);
+}
+
+.admin-member-rail__panel {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-member-card__identity {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-member-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--adm-bg-shell);
+  color: var(--adm-accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-family: var(--adm-font-serif);
+  font-weight: 500;
+  border: 1px solid var(--adm-border);
+}
+
+.admin-member-card__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-member-card__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+  margin-bottom: 2px;
+}
+
+.admin-member-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adm-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-member-card__subtitle {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-member-rail__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-member-rail__control-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-member-rail__control-label {
+  font-size: 13px;
+  color: var(--adm-text-secondary);
+  font-weight: 500;
+}
+
+.admin-member-rail__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.admin-member-rail__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-member-rail__summary-label {
+  font-size: 12.5px;
+  color: var(--adm-text-muted);
+}
+
+.admin-member-rail__summary-value {
+  font-size: 14px;
+  color: var(--adm-text-primary);
+  font-weight: 600;
+  font-family: var(--adm-font-mono);
+}
+
+.admin-member-rail__stats {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--adm-border-light);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-member-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-member-nav__button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 18px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--adm-transition-fast);
+}
+
+.admin-member-nav__button:hover {
+  background: var(--adm-bg-card);
+  border-color: var(--adm-border);
+}
+
+.admin-member-nav__button.is-active {
+  background: var(--adm-bg-card);
+  border-color: var(--adm-border);
+  box-shadow: var(--adm-shadow-sm);
+  position: relative;
+}
+
+.admin-member-nav__button.is-active::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  background: var(--adm-accent-blue);
+  border-radius: 0 4px 4px 0;
+}
+
+.admin-member-nav__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  margin-bottom: 2px;
+}
+
+.admin-member-nav__note {
+  font-size: 12px;
+  color: var(--adm-text-secondary);
+}
+
+.admin-member-nav__badge {
+  font-size: 11px;
+  color: var(--adm-text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.admin-member-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-member-stage__header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+.admin-member-stage__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--adm-accent-blue);
+  margin-bottom: 6px;
+}
+
+.admin-member-stage__title {
+  font-size: 20px;
+  font-family: var(--adm-font-serif);
+  font-weight: 500;
+  color: var(--adm-text-primary);
+  margin-bottom: 4px;
+}
+
+.admin-member-stage__note {
+  font-size: 13px;
+  color: var(--adm-text-secondary);
+  line-height: 1.6;
+}
+
+.admin-member-stage__panel {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  padding: 24px;
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.admin-member-topic-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.admin-member-topic-grid--profile {
+  grid-template-columns: 1fr;
+}
+
+.admin-member-topic__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--adm-text-primary);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--adm-border-light);
+}
+
+/* ====== Auto-Polished Details ====== */
+:root {
+  --adm-bg-shell: #f2f1e9; /* better contrast */
+  --adm-bg-card: #ffffff;
+  --adm-radius-sm: 10px;
+  --adm-radius-md: 16px;
+  --adm-radius-lg: 24px;
+  --adm-shadow-xs: 0px 2px 12px rgba(0, 0, 0, 0.03);
+  --adm-shadow-sm: 0 0 0 1px rgba(0,0,0,0.03), 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.admin-redesign-shell {
+  font-family: 'Instrument Sans', 'Noto Sans SC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.admin-panel-section {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-panel-section:hover {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+/* ====== React Component Structural Overrides ====== */
+.admin-workbench.admin-workbench--stacked {
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-overview-shell.admin-overview-shell--full-stage {
+  display: block;
+}
+
+.admin-overview-stage.admin-overview-stage--full-width {
+  width: 100%;
+}
+
+.admin-workbench.admin-workbench--full-width {
+  width: 100%;
+  align-items: flex-start;
+}

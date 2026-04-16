@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Pearl White Admin Design System
+   版本：2.1 | 字體：Inter + Noto Sans TC | 架構：BEM + CSS Custom Properties
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 設計 Token（CSS 自訂屬性）
+   -------------------------------------------------------------------------- */
+:root {
+  /* 主色系 - Claude Parchment / Ivory / Terracotta */
+  --adm-bg-shell: #f5f4ed; /* Parchment */
+  --adm-bg-page: #faf9f5; /* Ivory */
+  --adm-bg-sidebar: #141413; /* Deep Dark */
+  --adm-bg-sidebar-hover: #30302e; /* Dark Surface */
+  --adm-bg-sidebar-active: #c96442; /* Terracotta Accent */
+  --adm-bg-card: #faf9f5; /* Ivory */
+  --adm-bg-card-hover: #ffffff; /* Pure White */
+  --adm-bg-topbar: #faf9f5;
+  --adm-bg-input: #ffffff;
+  --adm-bg-tag: #e8e6dc; /* Warm Sand */
+
+  /* 文字色系 */
+  --adm-text-primary: #141413;
+  --adm-text-secondary: #5e5d59; /* Olive Gray */
+  --adm-text-muted: #87867f; /* Stone Gray */
+  --adm-text-inverse: #faf9f5;
+  --adm-text-inverse-muted: #b0aea5; /* Warm Silver */
+  --adm-text-inverse-faint: #87867f;
+  --adm-text-link: #c96442; /* Terracotta */
+
+  /* 邊框色系 */
+  --adm-border: #e8e6dc; /* Border Warm */
+  --adm-border-light: #f0eee6; /* Border Cream */
+  --adm-border-sidebar: #30302e;
+  --adm-border-focus: #3898ec; /* Focus Blue */
+
+  /* 強調色系（色帶系統）- adapting to warm/terracotta */
+  --adm-accent-blue: #c96442; /* Map "blue" semantic to Terracotta */
+  --adm-accent-blue-bg: #f5e8e4; 
+  --adm-accent-green: #4d5c41; /* Muted green for success */
+  --adm-accent-green-bg: #eef0eb;
+  --adm-accent-amber: #d97757; /* Coral Accent */
+  --adm-accent-amber-bg: #faefe8;
+  --adm-accent-red: #b53333; /* Error Crimson */
+  --adm-accent-red-bg: #faeaea;
+  --adm-accent-purple: #866b5d; /* Warm brown/purple */
+  --adm-accent-purple-bg: #f4efed;
+
+  /* 陰影系統 - Claude's ring and soft shadow */
+  --adm-shadow-xs: 0px 4px 24px rgba(0, 0, 0, 0.03);
+  --adm-shadow-sm: 0 0 0 1px #e8e6dc, 0px 4px 24px rgba(0, 0, 0, 0.05);
+  --adm-shadow-md: 0 0 0 1px #e8e6dc, 0 8px 32px rgba(0, 0, 0, 0.06);
+  --adm-shadow-lg: 0 0 0 1px #e8e6dc, 0 12px 48px rgba(0, 0, 0, 0.08);
+  --adm-shadow-sidebar: 1px 0 0 #30302e;
+
+  /* 尺寸與間距 */
+  --adm-sidebar-width: 280px;
+  --adm-topbar-height: 76px;
+  --adm-radius-sm: 8px; /* comfortably rounded */
+  --adm-radius-md: 12px; /* generously rounded */
+  --adm-radius-lg: 16px;
+  --adm-radius-xl: 24px;
+
+  /* 動畫 */
+  --adm-transition-fast: 150ms ease;
+  --adm-transition-base: 250ms ease;
+  --adm-transition-slow: 350ms ease;
+
+  /* 字體 */
+  --adm-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
+  --adm-font-serif: 'Georgia', 'Times New Roman', serif;
+  --adm-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', 'Consolas', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. 全局基礎重置（僅在 admin 根節點內生效）
+   -------------------------------------------------------------------------- */
+body.admin-console-body {
+  margin: 0;
+  padding: 0;
+  background: var(--adm-bg-shell);
+}
+
+.admin-app-root {
+  font-family: var(--adm-font-sans);
+  color: var(--adm-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.admin-app-root *,
+.admin-app-root *::before,
+.admin-app-root *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   3. 整體外殼佈局（Shell）
+   -------------------------------------------------------------------------- */
+.admin-redesign-shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--adm-bg-shell);
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   4. 側邊欄（Sidebar）
+   -------------------------------------------------------------------------- */
+.admin-redesign-sidebar {
+  width: var(--adm-sidebar-width);
+  background: var(--adm-bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  z-index: 200;
+  transition: transform var(--adm-transition-base);
+  box-shadow: var(--adm-shadow-sidebar);
+}
+
+.admin-redesign-sidebar__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.admin-redesign-sidebar__inner::-webkit-scrollbar {
+  width: 4px;
+}
+.admin-redesign-sidebar__inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-redesign-sidebar__inner::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* 品牌區 */
+.admin-redesign-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--adm-border-sidebar);
+}
+
+.admin-redesign-brand__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-redesign-brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--adm-radius-md);
+  background: linear-gradient(135deg, #c96442 0%, #a64c2e 100%); /* Terracotta Brand */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(201, 100, 66, 0.4);
+}
+
+.admin-redesign-brand__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.admin-redesign-brand__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--adm-text-inverse);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.2px;
+}
+
+.admin-redesign-brand__subtitle {
+  font-size: 10.5px;
+  color: var(--adm-text-inverse-faint);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.admin-redesign-sidebar__close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--adm-radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--adm-border-sidebar);
+  color: var(--adm-text-inverse-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--adm-transition-fast), color var(--adm-transition-fast);
+  flex-shrink: 0;
+}
+
+.admin-redesign-sidebar__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--adm-text-inverse);
+}
+
+/* Eyebrow 標籤 */
+.admin-redesign-sidebar__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--adm-text-inverse-faint);
+  padding: 12px 20px 4px;
+}
+
+/* 搜尋工具列 */
+.admin-redesign-sidebar__tools {
+  padding: 8px 16px 12px;
+}
+
+.admin-redesign-sidebar__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0 10px;
+  gap: 8px;
+  transition: background var(--adm-transition-fast), border-color var(--adm-transition-fast);
+}
+

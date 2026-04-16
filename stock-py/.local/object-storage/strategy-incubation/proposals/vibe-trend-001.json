@@ -1,0 +1,66 @@
+{
+  "decision": {
+    "approved": true,
+    "evaluated_at": "2026-04-16T04:57:53.232891+00:00",
+    "promoted_at": "2026-04-16T04:57:53.232875+00:00",
+    "ranking_payload": {
+      "degradation": 4.5,
+      "evidence": {
+        "metrics": {
+          "sharpe_ratio": 0.93,
+          "total_return_percent": 27.4,
+          "trade_count": 48,
+          "win_rate": 58.0
+        },
+        "proposal_id": "vibe-trend-001",
+        "report_url": "http://127.0.0.1:8020/report/demo",
+        "source": "vibe_trading",
+        "source_strategy": "vibe_trading_trend_stack",
+        "stable": true,
+        "thesis": "Momentum leadership remains intact with strong breadth support.",
+        "top_symbols": [
+          "NVDA",
+          "MSFT"
+        ]
+      },
+      "rank": 99,
+      "score": 1.42,
+      "strategy_name": "trend_continuation",
+      "symbols_covered": 36,
+      "timeframe": "1d"
+    },
+    "reasons": [
+      "proposal promoted into experimental ranking pool"
+    ],
+    "strategy_family": "trend_continuation"
+  },
+  "degradation": 4.5,
+  "evidence": {
+    "report_url": "http://127.0.0.1:8020/report/demo",
+    "thesis": "Momentum leadership remains intact with strong breadth support.",
+    "top_symbols": [
+      "NVDA",
+      "MSFT"
+    ]
+  },
+  "metrics": {
+    "sharpe_ratio": 0.93,
+    "total_return_percent": 27.4,
+    "trade_count": 48,
+    "win_rate": 58.0
+  },
+  "proposal_id": "vibe-trend-001",
+  "report_url": "http://127.0.0.1:8020/report/demo",
+  "score": 1.42,
+  "source": "vibe_trading",
+  "source_strategy": "vibe_trading_trend_stack",
+  "strategy_family": "trend_continuation",
+  "submitted_at": "2026-04-16T04:57:53.234135+00:00",
+  "symbols_covered": 36,
+  "thesis": "Momentum leadership remains intact with strong breadth support.",
+  "timeframe": "1d",
+  "top_symbols": [
+    "NVDA",
+    "MSFT"
+  ]
+}
